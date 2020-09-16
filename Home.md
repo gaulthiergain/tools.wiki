@@ -29,6 +29,8 @@ Once you have the dependencies, run the `make` command to build the toolchain.
 
 ## 2. Architecture
 
+The project contains the high-level architecture:
+
 | Package     | Description                                                                                                                                                    |
 |---------------|-------------------------------------------------------------|
 | `configFiles` | Contains sample configuration of specific application.                                                                                                      
