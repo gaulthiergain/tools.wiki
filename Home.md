@@ -64,7 +64,7 @@ The dependency analysis tool uses the following arguments:
 * `-o` or `--options`: extra options/parameters needed by a given application (e.g, configuration file, pid file, ...). [_dynamic analysis_]
 * `-w` or `--waitTime`: the time (in secondes) for external tests. By default, this argument is set to **60** 
 secondes. [_dynamic analysis_]
-* `-t` or `--testFile`: the path to the test file (.txt). [dynamic analysis]
+* `-t` or `--testFile`: the path to the test file (.json). [dynamic analysis]
 * `-c` or `--configFile`: the path to the config file (.txt). [dynamic analysis]
 
 **Note1:** Several test and config files can be respectively found in the _tests_ and _config_ folders within the dependency analysis folder.
@@ -109,16 +109,17 @@ The verification tool uses the following arguments:
 ```
 ./tools --dep -p /home/unikraft/mini_httpd/mini_httpd -w 10
 ./tools --dep -p /home/unikraft/mysql/mysqld -w 120 -o "--pid-file=/run/mysqld/mysqld.pid"
-./tools --dep -p /usr/sbin/nginx --fullDeps --saveOutput -t /home/unikraft/tests/test_http.txt
+./tools --dep -p /usr/sbin/nginx --fullDeps --saveOutput -t /home/unikraft/tests/test_http.json
+./tools --dep -p redis-server -t /home/unikraft/tests/test_redis.json
 ```
 
 ```
 ./tools -p /usr/sbin/nginx -w 10 -u /home/unikraft/unikraft/ -s /home/unikraft/mini_httpd/mini_httpd_src/
-./tools -p /home/unikraft/temp/sqlite_src/sqlite3 -t /home/unikraft/tests/test_sqlite.txt -s /home/unikraft/temp/sqlite_src/ -m /home/unikraft/temp/sqlite_src/makefile
+./tools -p /home/unikraft/temp/sqlite_src/sqlite3 -t /home/unikraft/tests/test_sqlite.json -s /home/unikraft/temp/sqlite_src/ -m /home/unikraft/temp/sqlite_src/makefile
 ```
 
 ```
-./tools --verif -p sqlite3 -t /home/unikraft/tests/test_sqlite.txt -u /home/unikraft/
+./tools --verif -p sqlite3 -t /home/unikraft/tests/test_sqlite.json -u /home/unikraft/
 ```
 
 ### Unikraft Crawler tool
